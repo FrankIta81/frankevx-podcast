@@ -58,11 +58,13 @@ jobs:
         run: node scripts/raccogli-hermes.mjs
 
       - name: speciali dalla playlist YouTube, se configurata
+        continue-on-error: true
         env:
           YOUTUBE_PLAYLIST_URL: ${{ vars.YOUTUBE_PLAYLIST_URL }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           if [ -n "${YOUTUBE_PLAYLIST_URL}" ] || python3 -c "import json,sys; u=json.load(open('config.json')).get('youtubePlaylistUrl','').strip(); sys.exit(0 if u else 1)"; then
-            pip install --quiet yt-dlp
+            python3 -m pip install --quiet -U "yt-dlp[default]"
           fi
           node scripts/importa-playlist.mjs
 

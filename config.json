@@ -1,4 +1,4 @@
 {
-  "youtubePlaylistUrl": "",
-  "_commento": "Incolla qui l'URL della playlist YouTube pubblica degli SPECIALI, ad esempio https://www.youtube.com/playlist?list=PLxxxxxxxx. Finche' resta vuoto, il workflow notturno salta l'importazione senza errori. In GitHub Actions si puo' usare anche la variabile YOUTUBE_PLAYLIST_URL, che ha la precedenza."
+  "youtubePlaylistUrl": "https://www.youtube.com/playlist?list=PLJrfOepPUW6w",
+  "_commento": "Playlist pubblica degli SPECIALI: SPECIALI EV – Auto elettriche, ricarica e incentivi in Italia. Si puo' incollare anche l'URL di YouTube Studio: lo script lo converte da solo. In GitHub Actions la variabile YOUTUBE_PLAYLIST_URL, se valorizzata, ha la precedenza. Se YouTube blocca il download dai runner, si puo' aggiungere il secret YOUTUBE_COOKIES con un cookies.txt Netscape; senza cookie il passo registra l'errore e il resto del podcast si aggiorna comunque."
 }

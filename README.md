@@ -25,18 +25,29 @@ node scripts/genera-feed.mjs         # riscrive feed.xml
 
 ## Playlist YouTube degli speciali
 
-Per far entrare da soli gli speciali nel podcast:
+La playlist in uso è **SPECIALI EV**:
 
-1. Crea una playlist **pubblica** su YouTube con i video degli speciali.
-2. Incolla l'URL in [`config.json`](config.json), nel campo `youtubePlaylistUrl`.
-   Esempio: `https://www.youtube.com/playlist?list=PLxxxxxxxx`
-3. In alternativa, su GitHub: *Settings → Secrets and variables → Actions → Variables*,
-   crea `YOUTUBE_PLAYLIST_URL`. La variabile ha la precedenza su `config.json`.
+    https://www.youtube.com/playlist?list=PLJrfOepPUW6w
+
+L'URL sta in [`config.json`](config.json), nel campo `youtubePlaylistUrl`.
+Si può incollare anche l'indirizzo di YouTube Studio: lo script lo converte
+da solo. In alternativa, su GitHub: *Settings → Secrets and variables → Actions → Variables*,
+crea `YOUTUBE_PLAYLIST_URL`. La variabile ha la precedenza su `config.json`.
 
 Finché l'URL è vuoto, il workflow salta questo passo senza errori.
 Ogni video nuovo della playlist diventa una puntata `SPECIALE`, con audio MP3
 a 64 kbps mono. I video già presenti nel podcast, riconosciuti dall'id YouTube,
-non si riscaricano.
+non si riscaricano. I doppioni nella playlist si ignorano.
+
+YouTube a volte blocca i download dai runner di GitHub («conferma di non essere
+un bot»). In quel caso il resto del podcast si aggiorna comunque. Per sbloccare
+il download si può salvare un `cookies.txt` Netscape nel secret `YOUTUBE_COOKIES`.
+Senza cookie, lo stesso comando funziona dal Mac:
+
+```bash
+python3 -m pip install -U "yt-dlp[default]"
+node scripts/importa-playlist.mjs && node scripts/genera-feed.mjs
+```
 
 ## Le notizie Hermes
 

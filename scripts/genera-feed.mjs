@@ -37,7 +37,9 @@ const PROGRAMMA = {
   lingua: 'it-it',
   categoria: 'Technology',
   sottocategoria: 'News',
-  copertina: `${BASE}/copertina-podcast.jpg`,
+  // ⚠️ Il parametro di versione fa ricaricare la copertina a Spotify e Apple:
+  // senza, restano sulla copia in cache anche dopo aver sostituito il file.
+  copertina: `${BASE}/copertina-podcast.jpg?v=20261223`,
 };
 
 /** Il minimo indispensabile per non rompere l'XML. */

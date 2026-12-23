@@ -21,13 +21,13 @@ Ogni tanto esce uno SPECIALE: un argomento solo, verificato riga per riga, in se
       <itunes:name>Frank</itunes:name>
       <itunes:email>frankevx@gmail.com</itunes:email>
     </itunes:owner>
-    <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertina-podcast.jpg"/>
+    <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertina-podcast.jpg?v=20261223"/>
     <itunes:category text="Technology">
       <itunes:category text="News"/>
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 11:49:34 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:53:58 GMT</lastBuildDate>
     <item>
       <title>Tesla aggiornamento natale Disney+ HBO Max</title>
       <description><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.

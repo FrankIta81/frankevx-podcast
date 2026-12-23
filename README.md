@@ -110,7 +110,11 @@ speciali) e le app dei podcast vogliono un quadrato: un taglio centrale perde
 metà del testo — sulle copertine degli speciali il viso sta da una parte e la
 scritta dall'altra, e ne butterebbe via una.
 
-Chi non ha miniatura tiene quella del programma (`copertina-podcast.jpg`, 3000×3000).
+Chi non ha miniatura tiene quella del programma (`copertina-podcast.jpg`, 2000×2000).
+Nel feed l'URL della copertina del canale porta un parametro di versione
+(`copertina-podcast.jpg?v=20261223`): se si sostituisce il file, si aggiorna
+anche quel valore in `scripts/genera-feed.mjs`, così Spotify e Apple ricaricano
+l'immagine invece di restare sulla copia in cache.
 
 ## Cosa serve
 

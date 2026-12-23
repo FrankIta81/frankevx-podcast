@@ -27,7 +27,7 @@ Ogni tanto esce uno SPECIALE: un argomento solo, verificato riga per riga, in se
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 11:24:33 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:49:34 GMT</lastBuildDate>
     <item>
       <title>Tesla aggiornamento natale Disney+ HBO Max</title>
       <description><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
@@ -42,6 +42,29 @@ In questa puntata:
       <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/hermes-2026-12-22.mp3" length="260641" type="audio/mpeg"/>
       <guid isPermaLink="false">hermes-2026-12-22</guid>
       <itunes:duration>00:33</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>SPECIALE · TESLA – La storia della guida autonoma FSD / TAD</title>
+      <description><![CDATA[Tesla, dalla FSD alla TAD. Chi guida davvero? | FrankEVX
+
+La Tesla imbocca la corsia gialla del Telepass. Una manovra perfetta, se non fosse che avete un biglietto in tasca e dovete pagare con la carta. Da questo casello parte un viaggio che attraversa dodici anni di guida assistita, dalle prime curve di Autopilot alla svolta di Chuck Cook in Florida, fino al voto europeo del 15 dicembre 2026.
+
+In Italia la Motorizzazione aveva già riconosciuto il 19 novembre l’omologazione provvisoria olandese. Al 15 dicembre restavano alcuni passaggi formali per l’estensione a tutta l’Unione. Con la TAD il conducente resta responsabile della guida.
+
+Quale manovra sulla tua strada di tutti i giorni metterebbe più in difficoltà una Tesla?]]></description>
+      <itunes:summary><![CDATA[Tesla, dalla FSD alla TAD. Chi guida davvero? | FrankEVX
+
+La Tesla imbocca la corsia gialla del Telepass. Una manovra perfetta, se non fosse che avete un biglietto in tasca e dovete pagare con la carta. Da questo casello parte un viaggio che attraversa dodici anni di guida assistita, dalle prime curve di Autopilot alla svolta di Chuck Cook in Florida, fino al voto europeo del 15 dicembre 2026.
+
+In Italia la Motorizzazione aveva già riconosciuto il 19 novembre l’omologazione provvisoria olandese. Al 15 dicembre restavano alcuni passaggi formali per l’estensione a tutta l’Unione. Con la TAD il conducente resta responsabile della guida.
+
+Quale manovra sulla tua strada di tutti i giorni metterebbe più in difficoltà una Tesla?]]></itunes:summary>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/speciale-yt-BpjP7v1y8yg.mp3" length="9600565" type="audio/mpeg"/>
+      <guid isPermaLink="false">speciale-yt-BpjP7v1y8yg</guid>
+      <itunes:duration>20:00</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
     </item>
@@ -1285,6 +1308,25 @@ In questa puntata:
       <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/punto-ev-2026-09-23-3.jpg"/>
     </item>
     <item>
+      <title>SPECIALE · Tesla Semi europeo vs USA: le differenze che contano</title>
+      <description><![CDATA[L'11 settembre 2026 Tesla ha messo online la scheda europea del Semi, il suo camion elettrico: fino a 550 km a 40 tonnellate, 1 kWh/km, ricarica fino a 800 kW, consegne dal 2027. La settimana dopo lo presenta all'IAA Transportation di Hannover.
+
+Ma non è il camion dei video americani. La scheda europea si chiama «Standard Range»: pesa quanto lo Standard Range venduto negli Stati Uniti (325 miglia, 523 km) e ricarica a 800 kW, non a 1,2 MW. Il Long Range da 500 miglia, 805 km, per ora sta solo sulla scheda americana.
+
+In questo video: quale Semi arriva davvero in Europa; come si confronta con Volvo (700 km), Iveco (600 km) e Mercedes (500 km), che in Italia si ordinano già; dove lo ricaricheresti da noi oggi (il Megacharger Tesla in Europa non esiste; in Italia due prese da un megawatt, tutte e due sul Brennero, e gli hub aperti a tutti sono CCS mentre il Semi dichiara solo la presa MCS); quanto costa un chilometro rispetto al gasolio (alla colonnina pubblica 0,40 € contro 0,44 €, in deposito 0,22 €); e la regola europea dei 45 minuti di pausa, che sembra scritta per questo camion.]]></description>
+      <itunes:summary><![CDATA[L'11 settembre 2026 Tesla ha messo online la scheda europea del Semi, il suo camion elettrico: fino a 550 km a 40 tonnellate, 1 kWh/km, ricarica fino a 800 kW, consegne dal 2027. La settimana dopo lo presenta all'IAA Transportation di Hannover.
+
+Ma non è il camion dei video americani. La scheda europea si chiama «Standard Range»: pesa quanto lo Standard Range venduto negli Stati Uniti (325 miglia, 523 km) e ricarica a 800 kW, non a 1,2 MW. Il Long Range da 500 miglia, 805 km, per ora sta solo sulla scheda americana.
+
+In questo video: quale Semi arriva davvero in Europa; come si confronta con Volvo (700 km), Iveco (600 km) e Mercedes (500 km), che in Italia si ordinano già; dove lo ricaricheresti da noi oggi (il Megacharger Tesla in Europa non esiste; in Italia due prese da un megawatt, tutte e due sul Brennero, e gli hub aperti a tutti sono CCS mentre il Semi dichiara solo la presa MCS); quanto costa un chilometro rispetto al gasolio (alla colonnina pubblica 0,40 € contro 0,44 €, in deposito 0,22 €); e la regola europea dei 45 minuti di pausa, che sembra scritta per questo camion.]]></itunes:summary>
+      <pubDate>Wed, 23 Sep 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/speciale-yt-9L9Hse1PUTk.mp3" length="3382377" type="audio/mpeg"/>
+      <guid isPermaLink="false">speciale-yt-9L9Hse1PUTk</guid>
+      <itunes:duration>07:03</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>MOTO elettrica Royal Enfield a 5.990€ e CAOS bonus colonnine: chi resta FUORI</title>
       <description><![CDATA[Royal Enfield Flying Flea C6 debutta in Italia a 5.990 €: meno di uno scooter benzina, 104 km di autonomia e consegne da ottobre. Ma sul bonus colonnine scoppia il caso: chi ha installato prima del 26 giugno resta escluso, anche se l'incentivo era stato annunciato a inizio anno. E in California 140.000 Powerwall hanno immesso 580 MW sulla rete durante un'ondata di caldo: è il più grande evento mai registrato da una centrale virtuale residenziale. Voi avete installato la colonnina quest'anno? Vi siete trovati nella finestra giusta o siete rimasti fuori?
 
@@ -1441,6 +1483,25 @@ In questa puntata:
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/punto-ev-2026-09-16-3.jpg"/>
+    </item>
+    <item>
+      <title>SPECIALE · Tesla Roadter: LA STORIA. PIANO SEGRETO</title>
+      <description><![CDATA[Sabato 12 settembre Tesla ha scritto tre parole, «Go for launch», e ha trasformato la pagina della Roadster in un conto alla rovescia: 1° ottobre 2026, Waco, Texas. La nuova Tesla Roadster era stata presentata il 16 novembre 2017 e promessa, a voce, per il 2020. In mezzo: quasi nove anni e più di dieci date, nessuna rispettata.
+
+Tre cose che si dicono poco. L'orario dell'evento non sta né nel post né nell'invito: sta nel codice della pagina di Tesla, e per l'Italia sono le 02:30 di notte fra giovedì 1 e venerdì 2 ottobre. Nei bilanci, nelle lettere agli azionisti e nel contratto di prenotazione un anno di produzione non c'è mai stato: a luglio 2026 la Roadster risulta ancora «in sviluppo del design», con la fabbrica da definire. E i numeri del 2017, da 0 a 100 in 2,1 secondi, oltre 400 km/h, 1.000 km di autonomia, sono spariti dal sito proprio con il teaser.
+
+In questo video: da dove viene la Roadster (2006-2012, in Italia costava 84.000 € più IVA), cosa ha promesso Tesla nel 2017 e a che prezzo, ogni rinvio dal 2018 al 2026, cosa si è visto davvero (un solo prototipo funzionante, un guscio bianco, marchi depositati e nessuna foto) e le ultime notizie separate in fatti, promesse e voci.]]></description>
+      <itunes:summary><![CDATA[Sabato 12 settembre Tesla ha scritto tre parole, «Go for launch», e ha trasformato la pagina della Roadster in un conto alla rovescia: 1° ottobre 2026, Waco, Texas. La nuova Tesla Roadster era stata presentata il 16 novembre 2017 e promessa, a voce, per il 2020. In mezzo: quasi nove anni e più di dieci date, nessuna rispettata.
+
+Tre cose che si dicono poco. L'orario dell'evento non sta né nel post né nell'invito: sta nel codice della pagina di Tesla, e per l'Italia sono le 02:30 di notte fra giovedì 1 e venerdì 2 ottobre. Nei bilanci, nelle lettere agli azionisti e nel contratto di prenotazione un anno di produzione non c'è mai stato: a luglio 2026 la Roadster risulta ancora «in sviluppo del design», con la fabbrica da definire. E i numeri del 2017, da 0 a 100 in 2,1 secondi, oltre 400 km/h, 1.000 km di autonomia, sono spariti dal sito proprio con il teaser.
+
+In questo video: da dove viene la Roadster (2006-2012, in Italia costava 84.000 € più IVA), cosa ha promesso Tesla nel 2017 e a che prezzo, ogni rinvio dal 2018 al 2026, cosa si è visto davvero (un solo prototipo funzionante, un guscio bianco, marchi depositati e nessuna foto) e le ultime notizie separate in fatti, promesse e voci.]]></itunes:summary>
+      <pubDate>Wed, 16 Sep 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/speciale-yt-3QvMdghb95Q.mp3" length="4886821" type="audio/mpeg"/>
+      <guid isPermaLink="false">speciale-yt-3QvMdghb95Q</guid>
+      <itunes:duration>10:11</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
       <title>Ford Fathom a 29.945$, Cybertruck ALIMENTA CASA e batterie BYD allo stato solido nel 2027</title>
@@ -1981,6 +2042,37 @@ In questa puntata:
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/punto-ev-2026-09-04.jpg"/>
+    </item>
+    <item>
+      <title>SPECIALE · Alimentare casa con la Tesla? La brutta sorpresa</title>
+      <description><![CDATA[A metà agosto Tesla ha allargato alla Model Y Premium una funzione che finora
+avevano solo il Cybertruck e la Model Y Performance: l'auto che fa da presa di
+corrente. Sui social è diventata subito "la Tesla che alimenta la casa quando
+salta la luce". Non è così.
+
+In questo speciale, in ordine: cosa fa davvero quell'adattatore da 80 $ (e
+perché il conto vero è 380); quanto ci tieni acceso in casa e per quanto tempo;
+perché i 2,4 kW di Tesla e i 3,6 kW di Hyundai e Kia non sono confrontabili come
+sembra, e perché in Italia quella presa coreana è un optional da 800 €; cosa
+serve per alimentare una casa sul serio; e cosa di tutto questo, in Italia, si
+compra oggi.]]></description>
+      <itunes:summary><![CDATA[A metà agosto Tesla ha allargato alla Model Y Premium una funzione che finora
+avevano solo il Cybertruck e la Model Y Performance: l'auto che fa da presa di
+corrente. Sui social è diventata subito "la Tesla che alimenta la casa quando
+salta la luce". Non è così.
+
+In questo speciale, in ordine: cosa fa davvero quell'adattatore da 80 $ (e
+perché il conto vero è 380); quanto ci tieni acceso in casa e per quanto tempo;
+perché i 2,4 kW di Tesla e i 3,6 kW di Hyundai e Kia non sono confrontabili come
+sembra, e perché in Italia quella presa coreana è un optional da 800 €; cosa
+serve per alimentare una casa sul serio; e cosa di tutto questo, in Italia, si
+compra oggi.]]></itunes:summary>
+      <pubDate>Fri, 04 Sep 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/speciale-yt-Uy4WM8OABjE.mp3" length="3471820" type="audio/mpeg"/>
+      <guid isPermaLink="false">speciale-yt-Uy4WM8OABjE</guid>
+      <itunes:duration>07:14</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
       <title>Renault Scenic: 642 KM e ricarica in 28 minuti, colonnine UE ogni 60 km dal 2027</title>
@@ -3341,6 +3433,47 @@ In questa puntata:
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/punto-ev-2026-08-17.jpg"/>
+    </item>
+    <item>
+      <title>SPECIALE · Finalmente gli autovelox? Novità Tesla 2026.26.6.1</title>
+      <description><![CDATA[Tesla ha rilasciato l'aggiornamento estivo. Il Summer Update è uscito il 26 luglio, l'11 agosto è arrivata la 2026.26.6 e il 14 la 2026.26.6.1, che è quella in distribuzione adesso — anche in Italia, su Model 3, Model Y, Model S e Model X, sia hardware 3 che hardware 4.
+
+In questo video le venti novità una per una, e per ognuna ti dico se in Italia
+funziona davvero: perché metà di queste, qui da noi, hanno un "se".
+
+Quattro cose che gli elenchi tradotti dall'inglese si dimenticano:
+· Premium Connectivity in Italia costa 9,99 € al mese e l'abbonamento annuale
+  scontato non esiste
+· la guida autonoma supervisionata da noi non è ancora approvata, quindi due delle
+  funzioni annunciate non le troverai nella tua auto
+· l'autonomia stimata più realistica Tesla la scrive solo per Model 3 e Model Y
+· Grok non arriva sulle Model S e X di vecchia generazione, e sulle hardware 3 gira
+  solo con lo schermo AMD Ryzen (auto da fine 2021 in poi)
+
+Ricevere l'aggiornamento non vuol dire avere tutte le funzioni: nel video, per ognuna,
+trovi il modello che serve.]]></description>
+      <itunes:summary><![CDATA[Tesla ha rilasciato l'aggiornamento estivo. Il Summer Update è uscito il 26 luglio, l'11 agosto è arrivata la 2026.26.6 e il 14 la 2026.26.6.1, che è quella in distribuzione adesso — anche in Italia, su Model 3, Model Y, Model S e Model X, sia hardware 3 che hardware 4.
+
+In questo video le venti novità una per una, e per ognuna ti dico se in Italia
+funziona davvero: perché metà di queste, qui da noi, hanno un "se".
+
+Quattro cose che gli elenchi tradotti dall'inglese si dimenticano:
+· Premium Connectivity in Italia costa 9,99 € al mese e l'abbonamento annuale
+  scontato non esiste
+· la guida autonoma supervisionata da noi non è ancora approvata, quindi due delle
+  funzioni annunciate non le troverai nella tua auto
+· l'autonomia stimata più realistica Tesla la scrive solo per Model 3 e Model Y
+· Grok non arriva sulle Model S e X di vecchia generazione, e sulle hardware 3 gira
+  solo con lo schermo AMD Ryzen (auto da fine 2021 in poi)
+
+Ricevere l'aggiornamento non vuol dire avere tutte le funzioni: nel video, per ognuna,
+trovi il modello che serve.]]></itunes:summary>
+      <pubDate>Mon, 17 Aug 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/speciale-yt-5EfGBmA0cNo.mp3" length="2914263" type="audio/mpeg"/>
+      <guid isPermaLink="false">speciale-yt-5EfGBmA0cNo</guid>
+      <itunes:duration>06:04</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
       <title>Riparazioni batterie a 1.300€ e 3.200 robotaxi dalla Cina: cosa sta succedendo</title>

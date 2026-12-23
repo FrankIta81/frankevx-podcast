@@ -8,6 +8,7 @@
 // DOVE SI CONFIGURA
 //   config.json  →  "youtubePlaylistUrl": "https://www.youtube.com/playlist?list=..."
 //   oppure la variabile d'ambiente YOUTUBE_PLAYLIST_URL (ha la precedenza).
+//   Si accettano anche gli URL di YouTube Studio.
 // Finche' l'URL e' vuoto, questo passo esce senza errori.
 //
 // USO
@@ -30,19 +31,36 @@ if (!url) {
   process.exit(0);
 }
 
-const quale = (cmd) => {
-  try { execFileSync(cmd, ['--version'], { stdio: 'ignore' }); return true; }
-  catch { return false; }
-};
+const ytdlp = (() => {
+  try {
+    execFileSync('yt-dlp', ['--version'], { stdio: 'ignore' });
+    return (args, opts = {}) => execFileSync('yt-dlp', args, opts);
+  } catch {
+    try {
+      execFileSync('python3', ['-m', 'yt_dlp', '--version'], { stdio: 'ignore' });
+      return (args, opts = {}) => execFileSync('python3', ['-m', 'yt_dlp', ...args], opts);
+    } catch {
+      return null;
+    }
+  }
+})();
 
-if (!quale('yt-dlp')) {
+if (!ytdlp) {
   console.error('\n  ✗ yt-dlp non e\' installato: serve per leggere la playlist YouTube\n');
-  process.exit(1);
+  process.exit(0);
 }
 
 mkdirSync(TEMP, { recursive: true });
 mkdirSync(join(RADICE, 'audio'), { recursive: true });
 mkdirSync(join(RADICE, 'episodi'), { recursive: true });
+
+const cookieArgs = [];
+const cookiesEnv = (process.env.YOUTUBE_COOKIES || '').trim();
+if (cookiesEnv) {
+  const cookieFile = join(TEMP, 'cookies.txt');
+  writeFileSync(cookieFile, cookiesEnv.endsWith('\n') ? cookiesEnv : `${cookiesEnv}\n`);
+  cookieArgs.push('--cookies', cookieFile);
+}
 
 const giaVideo = new Set();
 for (const f of readdirSync(join(RADICE, 'episodi')).filter((n) => n.endsWith('.json'))) {
@@ -54,19 +72,34 @@ for (const f of readdirSync(join(RADICE, 'episodi')).filter((n) => n.endsWith('.
 
 let elenco;
 try {
-  const raw = execFileSync('yt-dlp', [
-    '--flat-playlist', '--dump-single-json', '--no-warnings', url,
+  const raw = ytdlp([
+    ...cookieArgs, '--flat-playlist', '--dump-single-json', '--no-warnings', url,
   ], { encoding: 'utf8', maxBuffer: 1 << 26 });
   elenco = JSON.parse(raw);
 } catch (err) {
   console.error(`\n  ✗ playlist non leggibile: ${err.message || err}\n`);
-  process.exit(1);
+  process.exit(0);
 }
 
-const voci = (elenco.entries || []).filter((v) => v && v.id);
-console.log(`\n  playlist: ${voci.length} video · ${giaVideo.size} gia' agganciati a un episodio\n`);
+const viste = new Set();
+const voci = [];
+for (const v of elenco.entries || []) {
+  if (!v?.id || viste.has(v.id)) continue;
+  viste.add(v.id);
+  voci.push(v);
+}
+console.log(`\n  playlist: ${voci.length} video unici · ${giaVideo.size} gia' agganciati a un episodio\n`);
 
-let nuovi = 0;
+const titoloDaPagina = (id) => {
+  try {
+    const html = execFileSync('curl', ['-sL', '-A', 'Mozilla/5.0',
+      `https://www.youtube.com/watch?v=${id}&hl=it`], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const m = /"title":\{"runs":\[\{"text":"([^"]+)"/.exec(html);
+    return m ? m[1] : '';
+  } catch { return ''; }
+};
+
+let nuovi = 0, falliti = 0;
 for (const v of voci) {
   if (giaVideo.has(v.id)) {
     console.log(`  · ${v.id}: gia' nel podcast`);
@@ -83,7 +116,8 @@ for (const v of voci) {
   mkdirSync(dir, { recursive: true });
 
   try {
-    execFileSync('yt-dlp', [
+    ytdlp([
+      ...cookieArgs,
       '-f', 'bestaudio/best',
       '-o', join(dir, 'sorgente.%(ext)s'),
       '--no-playlist',
@@ -92,6 +126,7 @@ for (const v of voci) {
     ], { stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (err) {
     console.log(`  ✗ ${v.id}: download fallito`);
+    falliti++;
     rmSync(dir, { recursive: true, force: true });
     continue;
   }
@@ -99,24 +134,26 @@ for (const v of voci) {
   const sorgente = readdirSync(dir).find((f) => f.startsWith('sorgente.'));
   if (!sorgente) {
     console.log(`  ✗ ${v.id}: file audio mancante`);
+    falliti++;
     rmSync(dir, { recursive: true, force: true });
     continue;
   }
 
   try {
     convertiInMp3Voce(join(dir, sorgente), mp3);
-  } catch (err) {
+  } catch {
     console.log(`  ✗ ${v.id}: conversione fallita`);
+    falliti++;
     rmSync(dir, { recursive: true, force: true });
     continue;
   }
 
-  let titolo = v.title || v.id;
+  let titolo = titoloDaPagina(v.id) || v.title || v.id;
   let descrizione = '';
   let data = null;
   try {
-    const meta = JSON.parse(execFileSync('yt-dlp', [
-      '--dump-single-json', '--no-warnings', '--skip-download',
+    const meta = JSON.parse(ytdlp([
+      ...cookieArgs, '--dump-single-json', '--no-warnings', '--skip-download',
       `https://www.youtube.com/watch?v=${v.id}`,
     ], { encoding: 'utf8', maxBuffer: 1 << 26 }));
     titolo = meta.title || titolo;
@@ -127,7 +164,7 @@ for (const v of voci) {
       const u = String(meta.upload_date);
       data = `${u.slice(0, 4)}-${u.slice(4, 6)}-${u.slice(6, 8)}`;
     }
-  } catch { /* titolo e data restano quelli della playlist */ }
+  } catch { /* titolo e data restano quelli della playlist o della pagina */ }
 
   if (!data && v.upload_date) {
     const u = String(v.upload_date);
@@ -156,4 +193,5 @@ for (const v of voci) {
 }
 
 rmSync(TEMP, { recursive: true, force: true });
-console.log(`\n  ${nuovi} speciali nuovi dalla playlist\n`);
+console.log(`\n  ${nuovi} speciali nuovi dalla playlist` +
+  (falliti ? ` · ${falliti} download non riusciti` : '') + '\n');

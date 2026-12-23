@@ -14,9 +14,21 @@ export function leggiConfig() {
   catch { return {}; }
 }
 
+/** Da URL Studio, watch o id nudo all'indirizzo pubblico della playlist. */
+export function normalizzaPlaylist(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const daQuery = /[?&]list=([A-Za-z0-9_-]+)/.exec(s);
+  if (daQuery) return `https://www.youtube.com/playlist?list=${daQuery[1]}`;
+  const daStudio = /studio\.youtube\.com\/playlist\/([A-Za-z0-9_-]+)/.exec(s);
+  if (daStudio) return `https://www.youtube.com/playlist?list=${daStudio[1]}`;
+  if (/^[A-Za-z0-9_-]+$/.test(s)) return `https://www.youtube.com/playlist?list=${s}`;
+  return s;
+}
+
 /** URL della playlist pubblica degli speciali, oppure stringa vuota. */
 export function urlPlaylistYouTube() {
   const daEnv = (process.env.YOUTUBE_PLAYLIST_URL || '').trim();
-  if (daEnv) return daEnv;
-  return String(leggiConfig().youtubePlaylistUrl || '').trim();
+  if (daEnv) return normalizzaPlaylist(daEnv);
+  return normalizzaPlaylist(leggiConfig().youtubePlaylistUrl);
 }

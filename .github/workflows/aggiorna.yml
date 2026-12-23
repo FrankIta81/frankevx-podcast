@@ -4,9 +4,11 @@
 # riscrive feed.xml e lo pubblica. Spotify, Apple e gli altri leggono il feed da
 # soli: nessun caricamento a mano.
 #
-# ⚠️ Gli SPECIALI restano fuori da questo giro: il loro video 16:9 sta sulla
-# scrivania di Francesco, non su GitHub. Si aggiungono dal Mac con
-# `node scripts/aggiungi-speciali.mjs && node scripts/genera-feed.mjs`.
+# Le notizie `hermes-*` di punto-ev-media diventano una puntata al giorno.
+# Gli SPECIALI arrivano dalla playlist YouTube se e' configurata in config.json
+# (campo youtubePlaylistUrl) oppure nella variabile YOUTUBE_PLAYLIST_URL.
+# Finche' l'URL e' vuoto, quel passo si salta. Restano disponibili anche
+# l'aggiunta a mano dal Mac con aggiungi-speciali.mjs.
 #
 # ⚠️ Qui NON ci sono le credenziali YouTube, ed e' voluto: il repo e' pubblico e
 # le chiavi non ci devono stare. Senza canale titolo e data si prendono da quello
@@ -50,6 +52,20 @@ jobs:
           GH_TOKEN: ${{ secrets.PUNTO_EV_MEDIA_TOKEN || github.token }}
         run: node scripts/raccogli.mjs
 
+      - name: le notizie hermes, una puntata al giorno
+        env:
+          GH_TOKEN: ${{ secrets.PUNTO_EV_MEDIA_TOKEN || github.token }}
+        run: node scripts/raccogli-hermes.mjs
+
+      - name: speciali dalla playlist YouTube, se configurata
+        env:
+          YOUTUBE_PLAYLIST_URL: ${{ vars.YOUTUBE_PLAYLIST_URL }}
+        run: |
+          if [ -n "${YOUTUBE_PLAYLIST_URL}" ] || python3 -c "import json,sys; u=json.load(open('config.json')).get('youtubePlaylistUrl','').strip(); sys.exit(0 if u else 1)"; then
+            pip install --quiet yt-dlp
+          fi
+          node scripts/importa-playlist.mjs
+
       - name: le copertine quadrate degli episodi nuovi
         run: |
           pip install --quiet Pillow
@@ -57,11 +73,16 @@ jobs:
 
       - run: node scripts/genera-feed.mjs
 
+      - name: controlla che il feed sia XML valido
+        run: |
+          sudo apt-get install -y -qq libxml2-utils
+          xmllint --noout feed.xml
+
       - name: pubblica, ma solo se e' cambiato qualcosa
         run: |
           git config user.name  "FrankIta81"
           git config user.email "frankevx@gmail.com"
-          git add -A audio copertine episodi feed.xml
+          git add -A audio copertine episodi stato feed.xml
           git diff --cached --quiet && { echo "niente di nuovo"; exit 0; }
           git commit -m "podcast: episodi nuovi al $(date +%d/%m/%Y)"
           git push

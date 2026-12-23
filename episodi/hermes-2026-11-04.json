@@ -1,0 +1,25 @@
+{
+ "tag": "hermes-2026-11-04",
+ "tipo": "hermes",
+ "data": "2026-11-04",
+ "pubblicato": "2026-11-04T22:15:10Z",
+ "titolo": "Ferrari luce elettrica esaurita 2027 · Tesla FSD Europa limite velocita 10 · e altre 3 notizie",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Ferrari luce elettrica esaurita 2027",
+  "Tesla FSD Europa limite velocita 10",
+  "Grok bot xAI colleghi virtuali",
+  "Starlink antenna rotonda sostituzione gratis",
+  "Tesla Cybercab batteria 528 celle"
+ ],
+ "fonti": [
+  "hermes-ferrari-luce-elettrica-esaurita-2027",
+  "hermes-tesla-fsd-europa-limite-velocita-10",
+  "hermes-grok-bot-xai-colleghi-virtuali",
+  "hermes-starlink-antenna-rotonda-sostituzione-gratis",
+  "hermes-tesla-cybercab-batteria-528-celle"
+ ],
+ "durata": 165,
+ "audio": "audio/hermes-2026-11-04.mp3",
+ "copertina": null
+}

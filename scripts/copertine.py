@@ -81,6 +81,9 @@ for f in sorted((RADICE / 'episodi').glob('*.json')):
     src = sorgente(ep)
     if not src:
         mancate += 1
+        if ep.get('copertina'):
+            ep['copertina'] = None
+            f.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + '\n')
         continue
 
     quadra(Image.open(src)).save(dove, 'JPEG', quality=86, optimize=True)

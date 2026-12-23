@@ -1,0 +1,4 @@
+{
+  "youtubePlaylistUrl": "",
+  "_commento": "Incolla qui l'URL della playlist YouTube pubblica degli SPECIALI, ad esempio https://www.youtube.com/playlist?list=PLxxxxxxxx. Finche' resta vuoto, il workflow notturno salta l'importazione senza errori. In GitHub Actions si puo' usare anche la variabile YOUTUBE_PLAYLIST_URL, che ha la precedenza."
+}

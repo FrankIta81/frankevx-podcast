@@ -15,19 +15,36 @@ import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { videoPubblici, abbinaTitolo, abbinaGiorno, eUnoShort } from './lib/youtube.mjs';
+import { elencoRelease, scaricaRelease } from './lib/github.mjs';
+import { giornoRoma } from './lib/testo.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TUTTE = process.argv.includes('--tutte');
 const TEMP = join(RADICE, '.temp');
+const STATO = join(RADICE, 'stato');
+const SCARTATI = join(STATO, 'scartati.json');
 
 const sh = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
 mkdirSync(TEMP, { recursive: true });
+mkdirSync(STATO, { recursive: true });
 mkdirSync(join(RADICE, 'audio'), { recursive: true });
 mkdirSync(join(RADICE, 'episodi'), { recursive: true });
 
-const release = sh('gh', ['release', 'list', '--repo', 'FrankIta81/punto-ev-media', '--limit', '300'])
-  .split('\n').map((r) => r.split('\t')[0]).filter((t) => t?.startsWith('punto-ev-'));
+const leggiScartati = () => {
+  if (!existsSync(SCARTATI)) return new Set();
+  try { return new Set(JSON.parse(readFileSync(SCARTATI, 'utf8'))); }
+  catch { return new Set(); }
+};
+const salvaScartati = (insieme) => {
+  writeFileSync(SCARTATI, JSON.stringify([...insieme].sort(), null, 1) + '\n');
+};
+
+const dataDelTag = (tag, publishedAt) =>
+  /(\d{4}-\d{2}-\d{2})/.exec(tag)?.[1] || giornoRoma(publishedAt);
+
+const tutte = elencoRelease();
+const release = tutte.filter((r) => (r.tag_name || '').startsWith('punto-ev-') && !r.draft);
 
 /**
  * ⚠️ Le release sono PIU' delle puntate uscite: dello stesso giorno ci sono
@@ -50,21 +67,46 @@ console.log(`\n  ${release.length} release del Punto EV` +
   (conCanale ? ` · ${suYouTube.length} video pubblici sul canale\n`
              : `\n  ⚠️ canale non leggibile (mancano le credenziali): titoli e date da quello che c'e' in casa\n`));
 
-let nuovi = 0;
-for (const tag of release) {
-  /**
-   * ⚠️ Il tag della release NON e' sempre una data: ci sono "punto-ev-30lug",
-   * "punto-ev-2026-08-13-2" e "punto-ev-2026-08-02-v3" — le prove e i
-   * rifacimenti di una puntata gia' fatta. La data si pesca dov'e', e chi non
-   * ce l'ha si chiede a GitHub quando e' stato pubblicato.
-   */
-  let data = /(\d{4}-\d{2}-\d{2})/.exec(tag)?.[1];
-  if (!data) {
-    try {
-      data = JSON.parse(sh('gh', ['release', 'view', tag, '--repo', 'FrankIta81/punto-ev-media',
-        '--json', 'publishedAt'])).publishedAt.slice(0, 10);
-    } catch { console.log(`  ✗ ${tag}: senza data, salto`); continue; }
+const scartati = TUTTE ? new Set() : leggiScartati();
+const episodiEsistenti = readdirSync(join(RADICE, 'episodi'))
+  .filter((f) => f.startsWith('punto-ev-') && f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(RADICE, 'episodi', f), 'utf8')));
+const tagTenuti = new Set(episodiEsistenti.map((e) => e.tag));
+const giorniTenuti = new Set(episodiEsistenti.map((e) => e.data));
+
+/**
+ * Prima del download: le prove gia' viste non si riscaricano. Al primo giro
+ * dopo questo cambio, ogni tag `punto-ev-*` che non e' la puntata tenuta di
+ * una giornata gia' in feed entra nell'elenco degli scartati, senza toccare
+ * GitHub. Un tag nuovo, uscito dopo, resta fuori da quell'elenco e viene
+ * lavorato: se e' un rifacimento, il passo 1 decide chi resta.
+ */
+if (!TUTTE) {
+  for (const r of release) {
+    const tag = r.tag_name;
+    if (tagTenuti.has(tag) || scartati.has(tag)) continue;
+    const data = dataDelTag(tag, r.published_at);
+    if (data && giorniTenuti.has(data)) scartati.add(tag);
   }
+}
+
+const daFare = [];
+for (const r of release) {
+  const tag = r.tag_name;
+  const data = dataDelTag(tag, r.published_at);
+  if (!data) { console.log(`  ✗ ${tag}: senza data, salto`); continue; }
+
+  if (!TUTTE && scartati.has(tag)) continue;
+  if (!TUTTE && tagTenuti.has(tag) && existsSync(join(RADICE, 'audio', `${tag}.mp3`))) continue;
+
+  daFare.push({ tag, data, publishedAt: r.published_at });
+}
+
+if (!TUTTE) salvaScartati(scartati);
+console.log(`  ${daFare.length} da scaricare · ${scartati.size} gia' scartate in passato\n`);
+
+let nuovi = 0;
+for (const { tag, data } of daFare) {
   const mp3 = join(RADICE, 'audio', `${tag}.mp3`);
   if (existsSync(mp3) && !TUTTE) continue;
 
@@ -72,7 +114,7 @@ for (const tag of release) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   try {
-    sh('gh', ['release', 'download', tag, '--repo', 'FrankIta81/punto-ev-media', '--dir', dir, '--clobber']);
+    scaricaRelease(tag, dir);
   } catch { console.log(`  ✗ ${tag}: non scaricabile`); continue; }
 
   const video = join(dir, `${tag}.mp4`);
@@ -133,6 +175,7 @@ const leggi = () => readdirSync(cartella).filter((f) => f.startsWith('punto-ev-'
 const butta = (v) => {
   rmSync(join(cartella, v.f), { force: true });
   rmSync(join(RADICE, 'audio', `${v.e.tag}.mp3`), { force: true });
+  scartati.add(v.e.tag);
 };
 
 /**
@@ -178,4 +221,5 @@ for (const [giorno, v] of conCanale ? [...perGiorno] : []) {
   console.log(`  ⌫ ${v.e.tag}: mai uscita sul canale, fuori dal podcast`);
 }
 
+salvaScartati(scartati);
 console.log(`\n  ${perGiorno.size} puntate del Punto EV nel podcast\n`);

@@ -1,0 +1,19 @@
+{
+ "tag": "hermes-2026-11-10",
+ "tipo": "hermes",
+ "data": "2026-11-10",
+ "pubblicato": "2026-11-10T21:04:57Z",
+ "titolo": "Tesla fabbrica pannelli solari Texas · Tesla robotaxi san antonio mappa",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Tesla fabbrica pannelli solari Texas",
+  "Tesla robotaxi san antonio mappa"
+ ],
+ "fonti": [
+  "hermes-tesla-fabbrica-pannelli-solari-texas",
+  "hermes-tesla-robotaxi-san-antonio-mappa"
+ ],
+ "durata": 63,
+ "audio": "audio/hermes-2026-11-10.mp3",
+ "copertina": null
+}

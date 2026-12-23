@@ -10,14 +10,46 @@ e si riscrive il feed RSS che le piattaforme leggono da sole.
 
 | passo | chi lo fa |
 |---|---|
-| la striscia quotidiana | **da sola**, ogni sera alle 21:30 (`.github/workflows/aggiorna.yml`) |
-| gli speciali | **a mano dal Mac**, dopo la pubblicazione su YouTube |
+| la striscia quotidiana `punto-ev-*` | **da sola**, ogni sera alle 21:30 (`.github/workflows/aggiorna.yml`) |
+| le notizie `hermes-*` | **da sole**, raggruppate in una puntata al giorno |
+| gli speciali dalla playlist YouTube | **da soli**, quando la playlist è configurata |
+| gli speciali dal Mac | **a mano**, se serve ancora il giro dalla scrivania |
 
 ```bash
 node scripts/raccogli.mjs            # le puntate del Punto EV che mancano
+node scripts/raccogli-hermes.mjs     # le notizie hermes, una puntata al giorno
+node scripts/importa-playlist.mjs    # gli speciali della playlist YouTube
 node scripts/aggiungi-speciali.mjs   # gli speciali usciti (video 16:9 dalla scrivania)
 node scripts/genera-feed.mjs         # riscrive feed.xml
 ```
+
+## Playlist YouTube degli speciali
+
+Per far entrare da soli gli speciali nel podcast:
+
+1. Crea una playlist **pubblica** su YouTube con i video degli speciali.
+2. Incolla l'URL in [`config.json`](config.json), nel campo `youtubePlaylistUrl`.
+   Esempio: `https://www.youtube.com/playlist?list=PLxxxxxxxx`
+3. In alternativa, su GitHub: *Settings → Secrets and variables → Actions → Variables*,
+   crea `YOUTUBE_PLAYLIST_URL`. La variabile ha la precedenza su `config.json`.
+
+Finché l'URL è vuoto, il workflow salta questo passo senza errori.
+Ogni video nuovo della playlist diventa una puntata `SPECIALE`, con audio MP3
+a 64 kbps mono. I video già presenti nel podcast, riconosciuti dall'id YouTube,
+non si riscaricano.
+
+## Le notizie Hermes
+
+Dal 26 ottobre 2026 le notizie brevi escono su `punto-ev-media` come release
+`hermes-*`: solo il video MP4, spesso più volte nello stesso giorno.
+`scripts/raccogli-hermes.mjs` le raggruppa per data di pubblicazione nel fuso
+`Europe/Rome`, estrae l'audio, mette una pausa di 0,6 secondi tra una notizia
+e l'altra, uniforma il volume e pubblica **una puntata al giorno**
+(`hermes-AAAA-MM-GG`). Titolo e descrizione si ricavano dai metadati della
+release. Se manca una copertina dedicata, resta quella del programma.
+
+Le puntate storiche `punto-ev-*` restano quelle già pubblicate, con gli stessi
+`<guid>`.
 
 ## La regola che tiene in piedi tutto
 
@@ -36,6 +68,9 @@ Ne discende il resto:
 - l'aggancio si fa **per titolo**, non per durata. ⚠️ La durata sembra comoda e non
   lo è: i notiziari stanno tutti fra 50 e 85 secondi, e il 29 agosto la puntata si
   era agganciata allo Short di uno speciale che durava uguale.
+
+Le release già scartate restano in `stato/scartati.json`: il giro notturno non
+le riscarica.
 
 ## ⚠️ Il GUID non si tocca mai
 
@@ -70,5 +105,6 @@ Chi non ha miniatura tiene quella del programma (`copertina-podcast.jpg`, 3000×
 
 - `gh` autenticato, per scaricare le release di `punto-ev-media`
 - `ffmpeg` e `ffprobe`
+- `yt-dlp`, solo quando è configurata la playlist degli speciali
 - le credenziali YouTube di `~/Progetti/frankevx-speciali/.secrets/`
   (in GitHub Actions arrivano dai segreti `YT_CLIENT_SECRET` e `YT_TOKEN`)

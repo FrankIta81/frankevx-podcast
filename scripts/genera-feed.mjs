@@ -49,12 +49,15 @@ const GIORNI = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MESI = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** RFC 2822, che e' l'unico formato che tutte le app leggono senza discutere. */
-const dataRss = (iso, ora = '06:40:00') => {
-  const d = new Date(`${iso}T${ora}+02:00`);
+const rfc2822 = (d) => {
   const p = (n) => String(n).padStart(2, '0');
   return `${GIORNI[d.getUTCDay()]}, ${p(d.getUTCDate())} ${MESI[d.getUTCMonth()]} ${d.getUTCFullYear()} ` +
     `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} GMT`;
 };
+
+const dataRss = (iso, ora = '06:40:00') => rfc2822(new Date(`${iso}T${ora}+02:00`));
+
+const dataRssIstante = (iso) => rfc2822(new Date(iso));
 
 // La copertina per episodio la fa scripts/copertine.py: la miniatura del video
 // INTERA dentro un quadrato, su un fondo che riprende i suoi colori.
@@ -72,13 +75,25 @@ const cartella = join(RADICE, 'episodi');
 const episodi = existsSync(cartella)
   ? readdirSync(cartella).filter((f) => f.endsWith('.json'))
       .map((f) => JSON.parse(readFileSync(join(cartella, f), 'utf8')))
-      .sort((a, b) => (b.data > a.data ? 1 : b.data < a.data ? -1 : 0))
+      .filter((e) => e && e.tag && e.audio && e.data)
+      .sort((a, b) => {
+        if (b.data !== a.data) return b.data > a.data ? 1 : -1;
+        // Stesso giorno: le puntate nuove con orario di pubblicazione stanno
+        // sopra; fra gli episodi storici si lascia l'ordine di prima.
+        if (a.pubblicato || b.pubblicato) {
+          const ta = a.pubblicato || '';
+          const tb = b.pubblicato || '';
+          if (tb !== ta) return tb > ta ? 1 : -1;
+        }
+        return 0;
+      })
   : [];
 
 const voce = (e) => {
   const peso = existsSync(join(RADICE, e.audio)) ? readFileSync(join(RADICE, e.audio)).length : 0;
   // le tre notizie del giorno diventano le note dell'episodio: erano gia' scritte
-  const note = [e.descrizione, e.notizie?.length ? '\n\nIn questa puntata:\n' + e.notizie.map((n) => `• ${n}`).join('\n') : '']
+  const giaElenco = /In questa puntata:/i.test(e.descrizione || '');
+  const note = [e.descrizione, (!giaElenco && e.notizie?.length) ? '\n\nIn questa puntata:\n' + e.notizie.map((n) => `• ${n}`).join('\n') : '']
     .filter(Boolean).join('');
   // i titoli degli speciali arrivano da YouTube gia' scritti per il pubblico:
   // il prefisso serve solo a distinguerli dalla striscia quotidiana nell'elenco
@@ -87,7 +102,7 @@ const voce = (e) => {
       <title>${esc(titolo)}</title>
       <description><![CDATA[${note}]]></description>
       <itunes:summary><![CDATA[${note}]]></itunes:summary>
-      <pubDate>${e.pubDate || dataRss(e.data, e.tipo === 'speciale' ? '12:00:00' : '06:40:00')}</pubDate>
+      <pubDate>${e.pubDate || (e.pubblicato ? dataRssIstante(e.pubblicato) : dataRss(e.data, e.tipo === 'speciale' ? '12:00:00' : '06:40:00'))}</pubDate>
       <enclosure url="${BASE}/${e.audio}" length="${peso}" type="audio/mpeg"/>
       <guid isPermaLink="false">${esc(e.guid || e.tag)}</guid>
       <itunes:duration>${durata(e.durata)}</itunes:duration>
@@ -122,6 +137,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <lastBuildDate>${rfc2822(new Date())}</lastBuildDate>
 ${episodi.map(voce).join('\n')}
   </channel>
 </rss>

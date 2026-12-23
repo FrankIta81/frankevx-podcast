@@ -1,0 +1,23 @@
+{
+ "tag": "hermes-2026-11-15",
+ "tipo": "hermes",
+ "data": "2026-11-15",
+ "pubblicato": "2026-11-15T17:49:59Z",
+ "titolo": "Tesla Cybercab vendita privati · Starship presa al volo 14 giri terra · e altre 2 notizie",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Tesla Cybercab vendita privati",
+  "Starship presa al volo 14 giri terra",
+  "COMAC ce 25a aereo elettrico primo volo",
+  "Heart aerospace x1 aereo elettrico primo volo"
+ ],
+ "fonti": [
+  "hermes-tesla-cybercab-vendita-privati",
+  "hermes-starship-presa-al-volo-14-giri-terra",
+  "hermes-comac-ce-25a-aereo-elettrico-primo-volo",
+  "hermes-heart-aerospace-x1-aereo-elettrico-primo-volo"
+ ],
+ "durata": 149,
+ "audio": "audio/hermes-2026-11-15.mp3",
+ "copertina": null
+}

@@ -1,0 +1,21 @@
+{
+ "tag": "hermes-2026-11-01",
+ "tipo": "hermes",
+ "data": "2026-11-01",
+ "pubblicato": "2026-11-01T15:26:44Z",
+ "titolo": "Neuralink robot r1 chirurgo · Falcon 9 lancia 27 Starlink California · SpaceX Falcon 9 700 voli Starlink",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Neuralink robot r1 chirurgo",
+  "Falcon 9 lancia 27 Starlink California",
+  "SpaceX Falcon 9 700 voli Starlink"
+ ],
+ "fonti": [
+  "hermes-neuralink-robot-r1-chirurgo",
+  "hermes-falcon9-lancia-27-starlink-california",
+  "hermes-spacex-falcon-9-700-voli-starlink"
+ ],
+ "durata": 97,
+ "audio": "audio/hermes-2026-11-01.mp3",
+ "copertina": null
+}

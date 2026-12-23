@@ -1,0 +1,23 @@
+{
+ "tag": "hermes-2026-10-26",
+ "tipo": "hermes",
+ "data": "2026-10-26",
+ "pubblicato": "2026-10-26T16:05:42Z",
+ "titolo": "Tesla Roadster petersen · Tesla Cybercab F1 Austin · e altre 2 notizie",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Tesla Roadster petersen",
+  "Tesla Cybercab F1 Austin",
+  "SpaceX Starship volo 15",
+  "Tesla FSD Germania via libera UE condizioni"
+ ],
+ "fonti": [
+  "hermes-tesla-roadster-petersen",
+  "hermes-tesla-cybercab-f1-austin",
+  "hermes-spacex-starship-volo-15",
+  "hermes-tesla-fsd-germania-via-libera-ue-condizioni"
+ ],
+ "durata": 150,
+ "audio": "audio/hermes-2026-10-26.mp3",
+ "copertina": null
+}

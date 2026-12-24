@@ -28,6 +28,11 @@ const sh = (c, a) => execFileSync(c, a, { encoding: 'utf8', stdio: ['ignore', 'p
 mkdirSync(join(RADICE, 'audio'), { recursive: true });
 mkdirSync(join(RADICE, 'episodi'), { recursive: true });
 
+if (!existsSync(SPECIALI)) {
+  console.log(`\n  cartella speciali non trovata (${SPECIALI}): salto\n`);
+  process.exit(0);
+}
+
 const cartelle = readdirSync(SPECIALI)
   .filter((d) => statSync(join(SPECIALI, d)).isDirectory());
 

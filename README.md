@@ -110,6 +110,11 @@ speciali) e le app dei podcast vogliono un quadrato: un taglio centrale perde
 metà del testo — sulle copertine degli speciali il viso sta da una parte e la
 scritta dall'altra, e ne butterebbe via una.
 
+Per gli speciali la miniatura si cerca prima nelle cartelle locali del Mac
+(`Desktop/FRANKEVX/1 - SPECIALI` e `Weeicom/FRANKEVX/1 - SPECIALI`). Se quelle
+cartelle non ci sono, come su GitHub Actions, si usa la miniatura pubblica di
+YouTube. Le puntate Hermes non hanno una copertina dedicata.
+
 Chi non ha miniatura tiene quella del programma (`copertina-podcast.jpg`, 2000×2000).
 Nel feed l'URL della copertina del canale porta un parametro di versione
 (`copertina-podcast.jpg?v=20261223`): se si sostituisce il file, si aggiorna

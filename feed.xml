@@ -27,7 +27,41 @@ Ogni tanto esce uno SPECIALE: un argomento solo, verificato riga per riga, in se
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 12:53:58 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:08:21 GMT</lastBuildDate>
+    <item>
+      <title>Starship volo 16 booster e nave recuperati</title>
+      <description><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
+
+In questa puntata:
+• Starship volo 16 booster e nave recuperati]]></description>
+      <itunes:summary><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
+
+In questa puntata:
+• Starship volo 16 booster e nave recuperati]]></itunes:summary>
+      <pubDate>Thu, 24 Dec 2026 09:44:25 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/hermes-2026-12-24.mp3" length="320617" type="audio/mpeg"/>
+      <guid isPermaLink="false">hermes-2026-12-24</guid>
+      <itunes:duration>00:40</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Starlink v3 24 satelliti in orbita</title>
+      <description><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
+
+In questa puntata:
+• Starlink v3 24 satelliti in orbita]]></description>
+      <itunes:summary><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
+
+In questa puntata:
+• Starlink v3 24 satelliti in orbita]]></itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 12:20:08 GMT</pubDate>
+      <enclosure url="https://frankita81.github.io/frankevx-podcast/audio/hermes-2026-12-23.mp3" length="295749" type="audio/mpeg"/>
+      <guid isPermaLink="false">hermes-2026-12-23</guid>
+      <itunes:duration>00:37</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Tesla aggiornamento natale Disney+ HBO Max</title>
       <description><![CDATA[Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.
@@ -67,6 +101,7 @@ Quale manovra sulla tua strada di tutti i giorni metterebbe più in difficoltà 
       <itunes:duration>20:00</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/speciale-yt-BpjP7v1y8yg.jpg"/>
     </item>
     <item>
       <title>Tesla Grok senza abbonamento auto vecchie · Tesla Optimus pulisce ricarica Cybercab 2027</title>
@@ -1325,6 +1360,7 @@ In questo video: quale Semi arriva davvero in Europa; come si confronta con Volv
       <itunes:duration>07:03</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/speciale-yt-9L9Hse1PUTk.jpg"/>
     </item>
     <item>
       <title>MOTO elettrica Royal Enfield a 5.990€ e CAOS bonus colonnine: chi resta FUORI</title>
@@ -1502,6 +1538,7 @@ In questo video: da dove viene la Roadster (2006-2012, in Italia costava 84.000 
       <itunes:duration>10:11</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/speciale-yt-3QvMdghb95Q.jpg"/>
     </item>
     <item>
       <title>Ford Fathom a 29.945$, Cybertruck ALIMENTA CASA e batterie BYD allo stato solido nel 2027</title>
@@ -2073,6 +2110,7 @@ compra oggi.]]></itunes:summary>
       <itunes:duration>07:14</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/speciale-yt-Uy4WM8OABjE.jpg"/>
     </item>
     <item>
       <title>Renault Scenic: 642 KM e ricarica in 28 minuti, colonnine UE ogni 60 km dal 2027</title>
@@ -3474,6 +3512,7 @@ trovi il modello che serve.]]></itunes:summary>
       <itunes:duration>06:04</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://frankita81.github.io/frankevx-podcast/copertine/speciale-yt-5EfGBmA0cNo.jpg"/>
     </item>
     <item>
       <title>Riparazioni batterie a 1.300€ e 3.200 robotaxi dalla Cina: cosa sta succedendo</title>

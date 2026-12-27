@@ -1,0 +1,19 @@
+{
+ "tag": "hermes-2026-12-27",
+ "tipo": "hermes",
+ "data": "2026-12-27",
+ "pubblicato": "2026-12-27T06:20:59Z",
+ "titolo": "Tesla FSD v15 2 parcheggio tocco schermo · Tesla model 3 model y presa corrente Europa",
+ "descrizione": "Le notizie del giorno di IL PUNTO EV, dal canale FrankEVX.",
+ "notizie": [
+  "Tesla FSD v15 2 parcheggio tocco schermo",
+  "Tesla model 3 model y presa corrente Europa"
+ ],
+ "fonti": [
+  "hermes-tesla-fsd-v15-2-parcheggio-tocco-schermo",
+  "hermes-tesla-model-3-model-y-presa-corrente-europa"
+ ],
+ "durata": 81,
+ "audio": "audio/hermes-2026-12-27.mp3",
+ "copertina": null
+}
